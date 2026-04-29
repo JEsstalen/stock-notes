@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A股选股策略与实操 · 涨停 均线 软件筛选 心理</title>
+<style>
+:root{--bg:#f8fafc;--surface:#fff;--surface2:#f1f5f9;--border:#e2e8f0;--accent:#dc2626;--accent-light:rgba(220,38,38,.08);--green:#16a34a;--green-light:rgba(22,163,74,.08);--amber:#d97706;--amber-light:rgba(217,119,6,.08);--blue:#2563eb;--blue-light:rgba(37,99,235,.08);--purple:#7c3aed;--purple-light:rgba(124,58,237,.08);--text:#0f172a;--text-2:#334155;--text-3:#64748b;--nav-w:270px;--nav-bg:#111827;--nav-border:#374151;--nav-text:#e5e7eb;--nav-text3:#9ca3af}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),#f59e0b);z-index:20;width:0}.sidebar{position:fixed;inset:0 auto 0 0;width:var(--nav-w);background:var(--nav-bg);border-right:1px solid var(--nav-border);padding:24px 18px;display:flex;flex-direction:column;z-index:10;overflow-y:auto}.brand{color:#fff;font-weight:900;font-size:18px;line-height:1.3}.brand small{display:block;color:var(--nav-text3);font-size:11px;margin-top:6px}.nav-items{margin:20px 0;display:grid;gap:2px}.nav-items a{color:var(--nav-text);text-decoration:none;padding:7px 10px;border-radius:7px;font-size:13px;display:block}.nav-items a.active,.nav-items a:hover{background:#374151;color:#fff}.nav-section{color:var(--nav-text3);font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;padding:10px 10px 4px}.sidebar-foot{margin-top:auto;border-top:1px solid var(--nav-border);padding-top:14px;display:grid;gap:6px}.sidebar-foot a{color:#fecaca;text-decoration:none;font-size:13px}.main{margin-left:var(--nav-w);padding:0 44px 80px}.content-wrap{max-width:980px;margin:0 auto}.hero{padding:60px 0 30px}.hero-eyebrow{color:var(--accent);font-weight:900;letter-spacing:.06em;font-size:12px;text-transform:uppercase}h1{font-size:44px;line-height:1.08;margin:14px 0 16px;letter-spacing:-.04em}h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.hero-sub{font-size:17px;color:var(--text-2);max-width:760px;margin:0 0 16px}.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.chip{background:var(--accent-light);color:#b91c1c;border:1px solid rgba(220,38,38,.18);padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800}.notice{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;color:var(--text-2);font-size:14px}.section{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:26px;margin:18px 0;box-shadow:0 8px 24px rgba(15,23,42,.04)}.sec-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}.sec-num{background:var(--accent);color:#fff;border-radius:10px;padding:5px 9px;font-weight:900;font-size:14px;flex-shrink:0}.sec-title h2{margin:0;font-size:25px;letter-spacing:-.02em}.sec-title p{margin:3px 0 0;color:var(--text-3);font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:12px 0}.card{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:14px}.card h3{margin:0 0 7px;font-size:15px}.card p{margin:5px 0;color:var(--text-2);font-size:13px}.tag{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:900;margin:0 4px 6px 0}.tag-red{background:var(--accent-light);color:#b91c1c}.tag-green{background:var(--green-light);color:#15803d}.tag-blue{background:var(--blue-light);color:#1d4ed8}.tag-amber{background:var(--amber-light);color:#b45309}.tag-purple{background:var(--purple-light);color:#6d28d9}.tag-time{background:#f0fdf4;color:#166534}.tag-diff{background:#fef3c7;color:#92400e}.table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}.table th{background:var(--surface2);padding:8px 10px;text-align:left;border:1px solid var(--border);font-weight:900}.table td{padding:8px 10px;border:1px solid var(--border);vertical-align:top}.table tr:nth-child(even){background:#fafafa}.callout{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14px}.callout.info{background:var(--blue-light);border:1px solid rgba(37,99,235,.18)}.callout.warn{background:var(--amber-light);border:1px solid rgba(217,119,6,.22)}.callout.tip{background:var(--green-light);border:1px solid rgba(22,163,74,.2)}.callout.danger{background:var(--accent-light);border:1px solid rgba(220,38,38,.22)}.code-block{background:#0f172a;color:#e2e8f0;border-radius:14px;padding:16px 18px;margin:12px 0;font-size:13px;line-height:1.8;font-family:'Consolas','Monaco',monospace;white-space:pre-wrap}.code-comment{color:#94a3b8}.code-key{color:#93c5fd}.code-val{color:#86efac}.strat-card{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:16px;margin:12px 0}.strat-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}.strat-title{font-size:17px;font-weight:900}.strat-meta{display:flex;gap:6px;flex-wrap:wrap}.strat-badge{border-radius:999px;padding:3px 10px;font-size:11px;font-weight:900;border:1px solid}.badge-time{background:#f0fdf4;color:#166534;border-color:#bbf7d0}.badge-diff{background:#fef3c7;color:#92400e;border-color:#fde68a}.badge-hold{background:#ede9fe;color:#6d28d9;border-color:#ddd6fe}.strat-body{color:var(--text-2);font-size:14px;line-height:1.7}.calc-box{background:var(--surface2);border:2px solid var(--accent);border-radius:16px;padding:18px;margin:14px 0}.calc-title{font-weight:900;font-size:16px;color:var(--accent);margin-bottom:12px}.calc-row{display:grid;grid-template-columns:180px 1fr auto;gap:10px;align-items:center;margin:8px 0}.calc-row label{font-size:14px;font-weight:700}.calc-input{border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:15px;width:110px;font-family:inherit}.calc-unit{color:var(--text-3);font-size:13px}.calc-result{background:#0f172a;border-radius:12px;padding:12px 16px;margin-top:12px;color:#e2e8f0;font-size:14px;min-height:60px}.self-test{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:14px;margin:12px 0}.st-q{font-weight:700;margin-bottom:8px;font-size:15px}.st-opts{display:grid;gap:6px}.st-opt{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:14px;transition:all .12s;text-align:left;width:100%}.st-opt:hover{border-color:var(--accent);background:var(--accent-light)}.st-opt.correct{background:var(--green-light);border-color:#16a34a;color:var(--green);pointer-events:none}.st-opt.wrong{background:var(--accent-light);border-color:#dc2626;color:var(--accent);pointer-events:none}.st-explain{display:none;margin-top:8px;padding:10px;background:#f8fafc;border-radius:10px;font-size:13px;color:var(--text-2);border:1px solid var(--border)}.st-explain.show{display:block}.page-footer{margin:32px 0 0;color:var(--text-3);font-size:14px}.page-footer a{color:var(--accent);font-weight:800;text-decoration:none}.menu-btn{display:none;position:fixed;right:16px;bottom:16px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:11px 14px;font-weight:900;z-index:30;font-size:14px}@media(max-width:768px){.sidebar{display:none}.sidebar.open{display:flex}.main{margin-left:0;padding:0 18px 60px}h1{font-size:32px}.calc-row{grid-template-columns:1fr}.menu-btn{display:block}}
+</style>
+</head>
+<body>
+<div id="gate" style="position:fixed;inset:0;background:#0f172a;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-family:system-ui;">
+  <div style="color:#f1f5f9;font-size:18px;font-weight:800;letter-spacing:.3px;">A股选股策略</div>
+  <div style="color:#94a3b8;font-size:13px;">请输入访问密码</div>
+  <input id="gate-input" type="password" placeholder="密码" autofocus style="padding:10px 16px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#f1f5f9;font-size:15px;width:220px;text-align:center;outline:none;" onkeydown="if(event.key==='Enter')checkGate()">
+  <button onclick="checkGate()" style="padding:9px 28px;background:#dc2626;color:white;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;">进入</button>
+  <div id="gate-err" style="color:#f87171;font-size:12px;min-height:16px;"></div>
+</div>
+<script>
+(function(){
+  const HASH='f11a231e9cf870fb29f2145fee0e2374ff673f3d907bb06d253caff91b8d1623';
+  const KEY='stock_auth';
+  const TTL=86400000;
+  async function sha256(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');}
+  async function checkGate(){
+    const v=document.getElementById('gate-input').value;
+    if((await sha256(v))===HASH){localStorage.setItem(KEY,Date.now()+TTL);document.getElementById('gate').style.display='none';document.body.style.overflow='';}
+    else{document.getElementById('gate-err').textContent='密码错误，请重试';document.getElementById('gate-input').value='';document.getElementById('gate-input').focus();}
+  }
+  window.checkGate=checkGate;
+  const exp=parseInt(localStorage.getItem(KEY)||'0');
+  if(Date.now()<exp){document.getElementById('gate').style.display='none';}
+  else{document.getElementById('gate').style.display='flex';document.body.style.overflow='hidden';}
+})();
+</script>
+<div class="progress" id="prog"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="brand">A股选股策略<small>策略 · 软件 · 仓位 · 心理</small></div>
+  <nav class="nav-items">
+    <div class="nav-section">先选策略类型</div>
+    <a href="#s00">00 先选你的类型</a>
+    <div class="nav-section">短线策略</div>
+    <a href="#s01">01 涨停板系列</a>
+    <a href="#s02">02 情绪周期判断</a>
+    <a href="#s03">03 龙头跟踪</a>
+    <div class="nav-section">中线策略</div>
+    <a href="#s04">04 均线回踩</a>
+    <a href="#s05">05 底部量堆突破</a>
+    <a href="#s06">06 技术背离反转</a>
+    <div class="nav-section">实操工具</div>
+    <a href="#s07">07 软件筛选指南</a>
+    <a href="#s08">08 仓位计算器</a>
+    <a href="#s09">09 K线形态自测</a>
+    <div class="nav-section">系统建设</div>
+    <a href="#s10">10 交易心理</a>
+    <a href="#s11">11 不推荐的策略</a>
+  </nav>
+  <div class="sidebar-foot">
+    <a href="stock.html">← 入门基础</a>
+    <a href="stock-advanced.html">财报与产业链</a>
+    <a href="stock-global.html">信息源与传导</a>
+  </div>
+</aside>
+<button class="menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">菜单</button>
+<main class="main"><div class="content-wrap">
+<header class="hero">
+  <div class="hero-eyebrow">A股选股 · 策略与实操 · 2026</div>
+  <h1>选对策略，用软件落地，<em>用规则保护本金</em></h1>
+  <p class="hero-sub">这页不讲理论，直接给每个策略的条件判断、入场止损止盈规则，以及用哪个软件怎么筛出对应形态。最后是心理管理——比任何策略都更重要的那部分。</p>
+  <div class="chip-row"><span class="chip">涨停板策略</span><span class="chip">跳空缺口</span><span class="chip">N字形</span><span class="chip">软件操作步骤</span><span class="chip">仓位计算器</span><span class="chip">交易心理</span></div>
+  <div class="notice"><strong>策略适配原则：</strong>每个策略都需要严格止损。所有案例仅供学习参考，市场情况变化多端，没有100%胜率的方法。</div>
+</header>
+
+<section class="section" id="s00">
+  <div class="sec-head"><span class="sec-num">00</span><div class="sec-title"><h2>先选你的类型</h2><p>不同时间投入对应不同策略，乱用会让你两边都做不好。</p></div></div>
+  <div class="grid">
+    <div class="card"><span class="tag tag-red">全天可盯盘</span><h3>短线涨停策略</h3><p>适合§01首板、N字形；需要关注竞价、盘中量比和炸板情况。</p></div>
+    <div class="card"><span class="tag tag-amber">每天30~60分钟</span><h3>龙头跟踪 + 中线回踩</h3><p>适合§03龙头跟踪和§04均线回踩；收盘后操作，持仓1~3周。</p></div>
+    <div class="card"><span class="tag tag-green">周末集中选股</span><h3>底部突破 + 背离反转</h3><p>适合§05底部量堆突破和§06背离策略；持仓1~2个月。</p></div>
+    <div class="card"><span class="tag tag-blue">不做技术面</span><h3>基本面选股</h3><p>看财报和产业链判断，长期持有，详见 <a href="stock-advanced.html">进阶页</a>。</p></div>
+  </div>
+</section>
+
+<section class="section" id="s01">
+  <div class="sec-head"><span class="sec-num">01</span><div class="sec-title"><h2>涨停板系列策略</h2><p>A股特有的制度形成了独特的涨停板博弈，三个子策略按风险从低到高排列。</p></div></div>
+
+  <div class="strat-card">
+    <div class="strat-head">
+      <div class="strat-title">1-A 首板低位策略</div>
+      <div class="strat-meta"><span class="strat-badge badge-time">⏱ 需盯盘</span><span class="strat-badge badge-diff">难度 ★★☆</span><span class="strat-badge badge-hold">持仓 1~5天</span></div>
+    </div>
+    <div class="strat-body">
+      <strong>核心逻辑：</strong>低位第一个涨停板往往是主力启动前的突破信号，此时位置低、套牢盘少、上方空间大。<br><br>
+      <strong>选股条件（全部满足）：</strong><br>
+      ✓ 近60日内无涨停记录<br>
+      ✓ 股价在近3个月低位区间横盘<br>
+      ✓ 涨停前5日成交量萎缩<br>
+      ✓ 封板时间14:00前，封板资金稳定不大幅撤单<br>
+      ✓ 流通市值10~100亿（小盘更容易拉升）<br><br>
+      <strong>入场：</strong>次日竞价，高开3%以内可追；超过5%谨慎，超过8%放弃<br>
+      <strong>止损：</strong>买入价-7%，或次日收盘跌破涨停日最低价<br>
+      <strong>止盈：</strong>出现第二个涨停后分批减仓；或涨幅超过15%后根据量能形态判断
+    </div>
+  </div>
+
+  <div class="strat-card">
+    <div class="strat-head">
+      <div class="strat-title">1-B N字形涨停策略（首板→回调→再涨停）</div>
+      <div class="strat-meta"><span class="strat-badge badge-time">⏱ 每天看收盘</span><span class="strat-badge badge-diff">难度 ★★★</span><span class="strat-badge badge-hold">持仓 3~15天</span></div>
+    </div>
+    <div class="strat-body">
+      <strong>核心逻辑：</strong>首板启动→健康回调洗盘→第二个涨停确认主力意图，这个结构说明主力没有出货，是真实拉升。<br><br>
+      <strong>回调质量判断（优先按这个选）：</strong><br>
+      ✓ 成交量每日递减（第3日 &lt; 第2日 &lt; 第1日）<br>
+      ✓ 回调幅度不超过首板当日涨幅的50%<br>
+      ✓ 回调不跌破首板当日最低价<br>
+      ✓ 贴近MA10或MA20，均线仍向上<br>
+      ✓ 时间窗口：首板后3~7个交易日<br><br>
+      <strong>入场时机：</strong><br>
+      方式A（保守）：第二涨停封板且封板后30分钟未炸板，尾盘买入<br>
+      方式B（激进）：缩量回调贴MA20时介入，第二板前就持有<br><br>
+      <strong>止损：</strong>买入价-7~8%；或跌破回调最低点<br>
+      <strong>继续持有信号：</strong>第二板次日高开缩量横盘，未破T+1最低点<br>
+      <strong>出场信号：</strong>高开低走+放量；连续2日阴线破MA10；大盘系统性走弱
+    </div>
+  </div>
+
+  <div class="strat-card">
+    <div class="strat-head">
+      <div class="strat-title">1-C 跳空缺口策略</div>
+      <div class="strat-meta"><span class="strat-badge badge-time">⏱ 需盯盘</span><span class="strat-badge badge-diff">难度 ★★☆</span><span class="strat-badge badge-hold">持仓 2~10天</span></div>
+    </div>
+    <div class="strat-body">
+      <strong>突破缺口（看涨，继续持有）：</strong><br>
+      条件：放量向上跳空 + 量比>2 + 跳空前有横盘蓄势5日以上<br>
+      入场：缺口当日或次日回踩缺口上沿不破时介入<br>
+      止损：缺口完全回补（跌回跳空下沿以下）<br>
+      止盈：目标 = 缺口大小×2，或遇天量天价形态出<br><br>
+      <strong>竭尽缺口（看跌，警告信号）：</strong><br>
+      特征：高位连续大涨后，放巨量跳空高开，开盘即是最高点，随后回落<br>
+      操作：持仓者减仓，不追；通常是阶段性顶部信号
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s02">
+  <div class="sec-head"><span class="sec-num">02</span><div class="sec-title"><h2>情绪周期：决定今天能不能出手</h2><p>环境判断比选股更优先，错误的市场环境做什么都容易亏。</p></div></div>
+  <table class="table">
+    <thead><tr><th>监控指标</th><th>进攻信号</th><th>观望信号</th><th>在哪里看</th></tr></thead>
+    <tbody>
+      <tr><td>当日涨停家数</td><td>&gt;100家</td><td>&lt;60家</td><td>东方财富App → 涨停统计</td></tr>
+      <tr><td>炸板率</td><td>&lt;20%</td><td>&gt;40%</td><td>同花顺 → 涨跌停 → 涨停板</td></tr>
+      <tr><td>2连板以上家数</td><td>&gt;20家</td><td>&lt;10家</td><td>同花顺 → 连板股</td></tr>
+      <tr><td>大盘量能</td><td>沪深两市合计>8000亿</td><td><5000亿</td><td>任何行情软件</td></tr>
+      <tr><td>北向资金</td><td>净流入>20亿</td><td>净流出</td><td>东方财富 → 北上资金</td></tr>
+    </tbody>
+  </table>
+  <div class="callout tip"><strong>操作规则：</strong>以上5项满足3项以上为进攻日，2项以下为观望日。每天收盘花30秒记录，3~5天就能感受到情绪节奏。</div>
+</section>
+
+<section class="section" id="s03">
+  <div class="sec-head"><span class="sec-num">03</span><div class="sec-title"><h2>龙头跟踪策略</h2><p>板块行情中，资金集中在最强1~2只。跟龙头比选板块更重要。</p></div></div>
+  <div class="strat-card">
+    <div class="strat-head">
+      <div class="strat-title">龙头识别 + 跟踪流程</div>
+      <div class="strat-meta"><span class="strat-badge badge-time">⏱ 收盘后30分钟</span><span class="strat-badge badge-diff">难度 ★★★</span><span class="strat-badge badge-hold">持仓 1~5天</span></div>
+    </div>
+    <div class="strat-body">
+      <strong>什么是真龙头：</strong><br>
+      ① 板块中第一个涨停的（时间龙头）<br>
+      ② 连板天数最多（强度龙头）<br>
+      ③ 流通市值5~80亿（太大拉不动，太小容易被砸）<br>
+      ④ 有清晰的题材逻辑支撑（不是乱蹭热点）<br><br>
+      <strong>每日操作流程：</strong><br>
+      Step 1：东方财富 → 板块涨幅榜，找当天涨幅最大板块<br>
+      Step 2：点进板块，按涨停天数/涨幅排序<br>
+      Step 3：确认是否为该板块最早涨停<br>
+      Step 4：龙头次日如缩量回调至日内低点附近，是短线介入点<br><br>
+      <strong>龙头 vs 跟风的区别：</strong>龙头率先涨停后次日继续强势，带动板块；跟风股跟涨，龙头一旦转弱跟风跌得更惨。原则：只买龙头，不买跟风。
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s04">
+  <div class="sec-head"><span class="sec-num">04</span><div class="sec-title"><h2>均线回踩策略（中线）</h2><p>趋势向上的股票回调到均线时，是上班族最适合参与的机会。</p></div></div>
+  <div class="strat-card">
+    <div class="strat-head">
+      <div class="strat-title">均线回踩 MA20 买点</div>
+      <div class="strat-meta"><span class="strat-badge badge-time">⏱ 每天5分钟</span><span class="strat-badge badge-diff">难度 ★★☆</span><span class="strat-badge badge-hold">持仓 10~30天</span></div>
+    </div>
+    <div class="strat-body">
+      <strong>前提（全部满足）：</strong><br>
+      ✓ MA5 > MA10 > MA20 > MA60（多头排列）<br>
+      ✓ 近1个月内有明显放量突破（量比>2的阳线）<br>
+      ✓ 目前处于回调而非趋势反转（大盘未明显走弱）<br><br>
+      <strong>入场条件：</strong><br>
+      ✓ 当日收盘价在MA20 ±2% 范围内<br>
+      ✓ 当日成交量 &lt; 5日均量60%（缩量回踩，卖压小）<br>
+      ✓ 收盘站稳MA20<br><br>
+      <strong>止损：</strong>跌破MA20收盘价 -3%<br>
+      <strong>止盈目标：</strong>前高位置，或涨幅>15%后开始分批减仓<br>
+      <strong>为什么适合上班族：</strong>只需收盘后花5分钟检查，不需要盯盘，持股周期给压力不大。
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s05">
+  <div class="sec-head"><span class="sec-num">05</span><div class="sec-title"><h2>底部量堆突破策略（中线）</h2><p>主力长期建仓会形成低位量堆，突破时是加速信号。</p></div></div>
+  <div class="strat-card">
+    <div class="strat-head">
+      <div class="strat-title">横盘蓄势后放量突破</div>
+      <div class="strat-meta"><span class="strat-badge badge-time">⏱ 周末选股</span><span class="strat-badge badge-diff">难度 ★★☆</span><span class="strat-badge badge-hold">持仓 15~45天</span></div>
+    </div>
+    <div class="strat-body">
+      <strong>形态特征（全部满足）：</strong><br>
+      ① 横盘20个交易日以上，振幅 &lt;8%<br>
+      ② 横盘期间成交量逐渐萎缩<br>
+      ③ 某天放量（量比>3）向上突破横盘上沿<br>
+      ④ 收盘站稳突破点（不是穿头破脚）<br><br>
+      <strong>入场：</strong><br>
+      方式A：放量突破当日尾盘，确认收盘站稳后买入<br>
+      方式B：次日回踩突破点不破时买入（更安全）<br><br>
+      <strong>止损：</strong>跌回横盘区域内 -2% 立即止损<br>
+      <strong>止盈目标：</strong>横盘区间宽度×2 为第一目标（横盘10元区间突破，目标+20%）
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s06">
+  <div class="sec-head"><span class="sec-num">06</span><div class="sec-title"><h2>技术背离反转策略（中线）</h2><p>下跌动能衰竭时，技术指标会提前发出信号。</p></div></div>
+  <div class="strat-card">
+    <div class="strat-head">
+      <div class="strat-title">MACD底背离 + 多指标共振</div>
+      <div class="strat-meta"><span class="strat-badge badge-time">⏱ 周末选股</span><span class="strat-badge badge-diff">难度 ★★★</span><span class="strat-badge badge-hold">持仓 20~60天</span></div>
+    </div>
+    <div class="strat-body">
+      <strong>底背离识别：</strong>股价创新低，但MACD的DIF/DEA值没有同步创新低，代表下跌动能在减弱。<br><br>
+      <strong>共振条件（越多越可靠）：</strong><br>
+      ① MACD出现底背离<br>
+      ② KDJ在20以下出现金叉<br>
+      ③ RSI在30以下<br>
+      ④ 成交量持续萎缩（卖压耗尽）<br>
+      ⑤ 出现锤子线、十字星或长下影线<br><br>
+      <strong>入场：</strong>出现背离后，等第一根明显阳线收盘确认再买，不要抢背离时入场<br>
+      <strong>止损：</strong>跌破最近低点 -3%<br>
+      <strong>风险提示：</strong>背离可以持续出现多次，不能看到第一次就重仓；必须等价格行为确认。
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s07">
+  <div class="sec-head"><span class="sec-num">07</span><div class="sec-title"><h2>软件筛选实战指南</h2><p>每个策略对应具体操作步骤。把时间花在判断上，不是手动翻股票。</p></div></div>
+
+  <div class="callout info"><strong>工具选择：</strong>同花顺PC版「条件选股」最强大；东方财富App「涨停复盘」最直观；通达信支持自定义公式，适合进阶筛选。三个工具都免费。</div>
+
+  <p style="font-weight:900;font-size:15px;margin:14px 0 6px">筛法1：同花顺PC — 均线回踩买点</p>
+  <div class="code-block"><span class="code-comment">// 路径：同花顺PC → 选股 → 条件选股</span>
+<span class="code-key">条件①</span> <span class="code-val">均线多头排列</span>：技术指标→均线→MA5>MA10>MA20>MA60
+<span class="code-key">条件②</span> <span class="code-val">贴近MA20</span>：收盘价 &lt; MA20×1.02 且 收盘价 > MA20×0.98
+<span class="code-key">条件③</span> <span class="code-val">缩量回调</span>：今日成交量 &lt; 5日均量×0.6
+<span class="code-key">条件④</span> <span class="code-val">排除ST</span>：基本面→特殊处理→非ST非*ST
+
+→ 开始选股 → 结果逐一看K线图确认形态</div>
+
+  <p style="font-weight:900;font-size:15px;margin:14px 0 6px">筛法2：同花顺PC — 底部量堆突破</p>
+  <div class="code-block"><span class="code-key">条件①</span> <span class="code-val">今日突破20日高点</span>：今日收盘价 > 20日最高价
+<span class="code-key">条件②</span> <span class="code-val">放量</span>：今日量比 > 2.5
+<span class="code-key">条件③</span> <span class="code-val">确认横盘</span>：近20日振幅 &lt; 10%
+<span class="code-key">条件④</span> <span class="code-val">阳线确认</span>：今日阳线实体 > 3%
+
+→ 结果通常20~50只，逐一确认是否有横盘+突破形态</div>
+
+  <p style="font-weight:900;font-size:15px;margin:14px 0 6px">筛法3：东方财富App — 筛N字形候选</p>
+  <div class="code-block"><span class="code-comment">// 路径：东方财富App → 行情 → 涨停 → 涨停复盘</span>
+Step 1：查看涨停列表，按「连续涨停天数」排序
+Step 2：找出2连板以上股票，逐一查看K线
+Step 3：检查首板后回调是否满足：
+  <span class="code-val">✓ 成交量 &lt; 首板50%</span>
+  <span class="code-val">✓ 回调幅度 &lt; 15%</span>
+  <span class="code-val">✓ 回调贴近MA10/MA20</span>
+Step 4：满足3条 → 加入观察列表
+<span class="code-comment">// 每天收盘后10分钟完成</span></div>
+
+  <p style="font-weight:900;font-size:15px;margin:14px 0 6px">筛法4：通达信公式选股 — N字形自动筛选（进阶）</p>
+  <div class="code-block"><span class="code-comment">// 通达信PC → 公式管理 → 新建条件选股公式 → 粘贴下方</span>
+COND1:=BARSLASTCOUNT(C=LIMITUP,10)>=1; <span class="code-comment">{近10日内有涨停}</span>
+COND2:=V&lt;REF(V,1)*0.6; <span class="code-comment">{今日量&lt;昨日60%}</span>
+COND3:=C>MA(C,10)*0.97 AND C&lt;MA(C,10)*1.03; <span class="code-comment">{贴近MA10}</span>
+COND1 AND COND2 AND COND3
+
+<span class="code-comment">// 保存 → 在选股界面调用此公式 → 自动筛N字形候选</span></div>
+
+  <p style="font-weight:900;font-size:15px;margin:14px 0 6px">筛法5：情绪周期每日30秒检查</p>
+  <div class="code-block">东方财富App：首页 → 市场 → 涨停统计（涨停总数+炸板率）
+同花顺App：行情 → 涨跌停 → 涨停板 → 顶部看涨停家数历史
+
+记录方法：备忘录记每天涨停家数/炸板率/连板家数
+3天数据对比就能感受到情绪周期节奏</div>
+</section>
+
+<section class="section" id="s08">
+  <div class="sec-head"><span class="sec-num">08</span><div class="sec-title"><h2>仓位与止损计算器</h2><p>用数学代替感觉，每笔交易前用它算好，不要凭感觉决定买多少。</p></div></div>
+  <div class="calc-box">
+    <div class="calc-title">📊 单笔仓位计算</div>
+    <div class="calc-row">
+      <label>总资金</label>
+      <input class="calc-input" type="number" id="c-total" placeholder="100000" oninput="calcPos()">
+      <span class="calc-unit">元</span>
+    </div>
+    <div class="calc-row">
+      <label>单笔最大亏损</label>
+      <input class="calc-input" type="number" id="c-risk" placeholder="2" oninput="calcPos()">
+      <span class="calc-unit">%（建议2~3%）</span>
+    </div>
+    <div class="calc-row">
+      <label>止损幅度</label>
+      <input class="calc-input" type="number" id="c-stop" placeholder="7" oninput="calcPos()">
+      <span class="calc-unit">%（根据策略设定）</span>
+    </div>
+    <div class="calc-row">
+      <label>股票当前价格</label>
+      <input class="calc-input" type="number" id="c-price" placeholder="10" oninput="calcPos()">
+      <span class="calc-unit">元</span>
+    </div>
+    <div class="calc-result" id="calc-out">填入数字后自动计算最大建仓金额和股数</div>
+  </div>
+  <div class="callout tip"><strong>为什么要控制单笔风险：</strong>如果单笔风险是2%，连续止损10次才亏20%，还有翻本机会。如果单笔随意入场，3次止损就可能被迫离场。</div>
+</section>
+
+<section class="section" id="s09">
+  <div class="sec-head"><span class="sec-num">09</span><div class="sec-title"><h2>K线形态与量价判断自测</h2><p>判断题，不是知识背诵——同样的形态出现在不同位置，答案不同。</p></div></div>
+
+  <div class="self-test" id="q1">
+    <div class="st-q">Q1 · 一只股票在下跌后的低位出现一根长下影线的锤子线，且成交量比前几日萎缩。最合理的操作是？</div>
+    <div class="st-opts">
+      <button class="st-opt" onclick="qa('q1','a','w')">A. 立刻买入，这是底部反转信号</button>
+      <button class="st-opt" onclick="qa('q1','b','c')">B. 纳入观察，等次日出现阳线确认后再介入</button>
+      <button class="st-opt" onclick="qa('q1','c','w')">C. 不用管，缩量说明没有主力参与</button>
+    </div>
+    <div class="st-explain" id="q1-e"><strong>B正确：</strong>锤子线是潜在反转信号，但"潜在"两字很关键。缩量下影说明卖压减弱，但买方力量还没确认。等次日阳线收盘才算确认，否则可能是短暂反弹后继续下跌。单根K线不单独下注。</div>
+  </div>
+
+  <div class="self-test" id="q2">
+    <div class="st-q">Q2 · 某股连续涨停3天后，第4天高开5%，但收盘时仅涨2%，成交量是前3日平均的3倍。你持有这只股票，应该？</div>
+    <div class="st-opts">
+      <button class="st-opt" onclick="qa('q2','a','w')">A. 继续持有，成交量大说明人气旺</button>
+      <button class="st-opt" onclick="qa('q2','b','c')">B. 减仓至少一半，高位天量+高开低走是出货信号</button>
+      <button class="st-opt" onclick="qa('q2','c','w')">C. 加仓，高开说明明天还会继续上涨</button>
+    </div>
+    <div class="st-explain" id="q2-e"><strong>B正确：</strong>连板后高位放天量，但价格从高开回落只剩2%，说明当天大量筹码在换手——主力可能借高开的好位置在出货。"量大"在低位是好事，在高位是警告。持仓者应优先保留利润，减仓等观察。</div>
+  </div>
+
+  <div class="self-test" id="q3">
+    <div class="st-q">Q3 · 你想追一只刚涨停的股票，但当前是下午2:50，涨停板封板资金仅为流通盘的0.5%，炸板率今天是45%。你应该？</div>
+    <div class="st-opts">
+      <button class="st-opt" onclick="qa('q3','a','w')">A. 赶快挂单买入，今天这么多涨停说明行情好</button>
+      <button class="st-opt" onclick="qa('q3','b','w')">B. 等明天竞价再决定</button>
+      <button class="st-opt" onclick="qa('q3','c','c')">C. 放弃，炸板率高+封板弱=高风险，等情绪修复再看</button>
+    </div>
+    <div class="st-explain" id="q3-e"><strong>C正确：</strong>炸板率45%意味着市场整体情绪弱，封板后很容易被砸开。封板量0.5%说明主力意愿不强，容易炸板。在这种环境下追板，胜率大幅下降。情绪不好时宁可踏空，不要强行参与。</div>
+  </div>
+
+  <div class="self-test" id="q4">
+    <div class="st-q">Q4 · MACD在股价创新低的同时，DIF和DEA也同步创新低。这代表什么？</div>
+    <div class="st-opts">
+      <button class="st-opt" onclick="qa('q4','a','w')">A. 底背离，即将反弹，可以买入</button>
+      <button class="st-opt" onclick="qa('q4','b','c')">B. 下跌趋势仍在延续，暂时不是买入时机</button>
+      <button class="st-opt" onclick="qa('q4','c','w')">C. MACD信号失效，参考KDJ</button>
+    </div>
+    <div class="st-explain" id="q4-e"><strong>B正确：</strong>底背离是股价创新低但指标不同步创新低，说明卖压开始减弱。而这道题描述的是股价和指标同步创新低，代表下跌动能仍然充足，趋势未止，不应入场。理解背离的前提是方向不同步，同步下跌不是背离。</div>
+  </div>
+</section>
+
+<section class="section" id="s10">
+  <div class="sec-head"><span class="sec-num">10</span><div class="sec-title"><h2>交易心理：比任何策略更重要的部分</h2><p>大部分亏损不是策略错误，而是心理偏差导致的执行失误。</p></div></div>
+
+  <table class="table">
+    <thead><tr><th>心理偏差</th><th>交易中的表现</th><th>对抗方法</th></tr></thead>
+    <tbody>
+      <tr><td><strong>锚定效应</strong></td><td>亏损后以买入价为参考，不肯在更低的价格止损（"都跌这么多了，再等等"）</td><td>止损只看技术位置，和买入价无关。每天问自己：如果现在才第一次看这只股，我还会买吗？</td></tr>
+      <tr><td><strong>处置效应</strong></td><td>盈利时急着卖，亏损时死拿着。结果是卖飞了赚钱的，扛住了亏钱的</td><td>入场时就写好止盈止损条件，不持仓时提前设好，不要持仓中临时决定</td></tr>
+      <tr><td><strong>近因偏差</strong></td><td>连赚3次后觉得自己找到规律，开始加仓甚至加杠杆，然后一次亏回去</td><td>样本少于20次不做统计判断。连赚时检查是策略有效还是运气好市，相比较策略优化仓位是否适当。</td></tr>
+      <tr><td><strong>FOMO恐惧错过</strong></td><td>看到某板块连续大涨，控制不住在高位追入，之后高位接盘成为出货对象</td><td>告诉自己：错过这次没关系，下一次机会已经在路上。追高的代价是不对称的——涨了不多，跌了很深。</td></tr>
+      <tr><td><strong>报复性交易</strong></td><td>连续止损后情绪激动，用更大的仓位做下一笔来"追回来"，结果亏得更多</td><td>连续3笔止损后强制休息1天。亏损时市场没有欠你钱，报复市场只会让你亏得更快。</td></tr>
+    </tbody>
+  </table>
+  <div class="callout danger"><strong>核心原则：</strong>在入场前写好规则，在持仓时执行规则，在出场后复盘规则。所有临场"感觉"都是心理偏差，规则是用来替代感觉的。</div>
+
+  <p style="font-weight:900;font-size:15px;margin:14px 0 6px">连亏后的标准动作</p>
+  <div class="code-block">连续3笔止损：
+  Step 1：暂停交易1天，不看盘，去做别的事
+  Step 2：复盘每笔：止损是因为策略失效，还是自己违反了规则？
+  Step 3：如果3笔都是按规则止损 → 可能是市场环境不适合当前策略
+  Step 4：如果3笔都是因为没止损、或追高 → 执行问题，先不做，先看
+
+回来后：
+  ✓ 先用1/3仓位做1~2笔，找回节奏
+  ✗ 不要直接大仓位来"追回来"</div>
+</section>
+
+<section class="section" id="s11">
+  <div class="sec-head"><span class="sec-num">11</span><div class="sec-title"><h2>不推荐新手的策略</h2><p>知道什么不该做，和知道什么该做同样重要。</p></div></div>
+  <table class="table">
+    <thead><tr><th>策略</th><th>为什么不推荐</th><th>替代方案</th></tr></thead>
+    <tbody>
+      <tr><td>底部抄底</td><td>下跌趋势中每个"底"都像真底，越抄越套</td><td>等MA5上穿MA20，趋势确认后再入</td></tr>
+      <tr><td>纯消息面跟风</td><td>你看到消息时机构已经提前3~5天布局完毕</td><td>消息+技术共振，看量价是否配合</td></tr>
+      <tr><td>亏损补仓摊薄</td><td>越补越套，是散户最常见的致命操作</td><td>严格止损，止损后空仓重新选股</td></tr>
+      <tr><td>高杠杆融资</td><td>A股单日可以跌停，杠杆会让单次亏损超出承受范围</td><td>不加杠杆，盈利稳定后再考虑融资</td></tr>
+      <tr><td>单靠技术指标</td><td>所有指标都来自同一套价格数据，不代表独立信号</td><td>价格位置+成交量+指标三者结合</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer class="page-footer"><a href="stock.html">← 入门基础</a> | <a href="stock-advanced.html">财报与产业链 →</a> | <a href="stock-global.html">信息源与传导</a></footer>
+</div></main>
+<script>
+function qa(qid,opt,c){
+  const s=document.getElementById(qid);
+  s.querySelectorAll('.st-opt').forEach(el=>el.disabled=true);
+  const opts=s.querySelectorAll('.st-opt');
+  const idx={'a':0,'b':1,'c':2}[opt];
+  opts[idx].classList.add(c==='c'?'correct':'wrong');
+  document.getElementById(qid+'-e').classList.add('show');
+}
+function calcPos(){
+  const total=parseFloat(document.getElementById('c-total').value)||0;
+  const risk=parseFloat(document.getElementById('c-risk').value)||0;
+  const stop=parseFloat(document.getElementById('c-stop').value)||0;
+  const price=parseFloat(document.getElementById('c-price').value)||0;
+  const out=document.getElementById('calc-out');
+  if(!total||!risk||!stop){out.textContent='请填入总资金、最大亏损比例和止损幅度';return;}
+  const maxLoss=total*risk/100;
+  const maxPos=maxLoss/(stop/100);
+  const shares=price>0?Math.floor(maxPos/price/100)*100:0;
+  out.innerHTML=`最大亏损金额：<strong>${maxLoss.toFixed(0)}元</strong><br>最大建仓金额：<strong>${maxPos.toFixed(0)}元</strong>${price>0?`<br>可买股数（向下取百股整）：<strong>${shares}股</strong>（${(shares*price).toFixed(0)}元）`:''}<br><span style="color:#94a3b8;font-size:12px">公式：总资金 × ${risk}% ÷ 止损${stop}%</span>`;
+}
+const navLinks=document.querySelectorAll('.nav-items a[href^="#"]');
+const sections=document.querySelectorAll('.section');
+sections.forEach(s=>new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.remove('active'));const a=document.querySelector(`.nav-items a[href="#${e.target.id}"]`);if(a)a.classList.add('active')}})},{rootMargin:'-20% 0px -70% 0px'}).observe(s));
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=`${Math.min(1,h.scrollTop/(h.scrollHeight-h.clientHeight))*100}%`});
+</script>
+</body>
+</html>

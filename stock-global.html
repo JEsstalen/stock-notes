@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A股信息源与价格传导 · 涨价跟踪 外部信号 复盘体系</title>
+<style>
+:root{--bg:#f8fafc;--surface:#fff;--surface2:#f1f5f9;--border:#e2e8f0;--accent:#0f766e;--accent-light:rgba(15,118,110,.08);--green:#16a34a;--green-light:rgba(22,163,74,.08);--amber:#d97706;--amber-light:rgba(217,119,6,.08);--red:#dc2626;--red-light:rgba(220,38,38,.08);--blue:#2563eb;--blue-light:rgba(37,99,235,.08);--purple:#7c3aed;--purple-light:rgba(124,58,237,.08);--text:#0f172a;--text-2:#334155;--text-3:#64748b;--nav-w:270px;--nav-bg:#111827;--nav-border:#374151;--nav-text:#e5e7eb;--nav-text3:#9ca3af}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),#2dd4bf);z-index:20;width:0}.sidebar{position:fixed;inset:0 auto 0 0;width:var(--nav-w);background:var(--nav-bg);border-right:1px solid var(--nav-border);padding:24px 18px;display:flex;flex-direction:column;z-index:10;overflow-y:auto}.brand{color:#fff;font-weight:900;font-size:18px;line-height:1.3}.brand small{display:block;color:var(--nav-text3);font-size:11px;margin-top:6px}.nav-items{margin:20px 0;display:grid;gap:2px}.nav-items a{color:var(--nav-text);text-decoration:none;padding:7px 10px;border-radius:7px;font-size:13px;display:block}.nav-items a.active,.nav-items a:hover{background:#374151;color:#fff}.nav-section{color:var(--nav-text3);font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;padding:10px 10px 4px}.sidebar-foot{margin-top:auto;border-top:1px solid var(--nav-border);padding-top:14px;display:grid;gap:6px}.sidebar-foot a{color:#99f6e4;text-decoration:none;font-size:13px}.main{margin-left:var(--nav-w);padding:0 44px 80px}.content-wrap{max-width:1020px;margin:0 auto}.hero{padding:60px 0 30px}.hero-eyebrow{color:var(--accent);font-weight:900;letter-spacing:.06em;font-size:12px;text-transform:uppercase}h1{font-size:44px;line-height:1.08;margin:14px 0 16px;letter-spacing:-.04em}h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),#14b8a6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.hero-sub{font-size:17px;color:var(--text-2);max-width:780px;margin:0 0 16px}.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.chip{background:var(--accent-light);color:#0f766e;border:1px solid rgba(15,118,110,.18);padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800}.notice{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;color:var(--text-2);font-size:14px}.section{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:26px;margin:18px 0;box-shadow:0 8px 24px rgba(15,23,42,.04)}.sec-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}.sec-num{background:var(--accent);color:#fff;border-radius:10px;padding:5px 9px;font-weight:900;font-size:14px;flex-shrink:0}.sec-title h2{margin:0;font-size:25px;letter-spacing:-.02em}.sec-title p{margin:3px 0 0;color:var(--text-3);font-size:14px}.table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}.table th{background:var(--surface2);padding:8px 10px;text-align:left;border:1px solid var(--border);font-weight:900}.table td{padding:8px 10px;border:1px solid var(--border);vertical-align:top}.table tr:nth-child(even){background:#fafafa}.callout{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14px}.callout.info{background:var(--blue-light);border:1px solid rgba(37,99,235,.18)}.callout.warn{background:var(--amber-light);border:1px solid rgba(217,119,6,.22)}.callout.tip{background:var(--green-light);border:1px solid rgba(22,163,74,.2)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:12px 0}.card{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:14px}.card h3{margin:0 0 7px;font-size:15px}.card p{margin:5px 0;color:var(--text-2);font-size:13px}.tag{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:900;margin:0 4px 6px 0}.tag-green{background:var(--green-light);color:#15803d}.tag-blue{background:var(--blue-light);color:#1d4ed8}.tag-amber{background:var(--amber-light);color:#b45309}.tag-red{background:var(--red-light);color:#b91c1c}.tag-teal{background:var(--accent-light);color:#0f766e}.timeline{display:grid;gap:10px;margin:12px 0}.tl-item{display:grid;grid-template-columns:130px 1fr;background:var(--surface2);border:1px solid var(--border);border-radius:14px;overflow:hidden}.tl-time{background:#111827;color:#99f6e4;padding:12px;font-weight:900;font-size:13px}.tl-body{padding:12px 14px;color:var(--text-2);font-size:14px}.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.pill{background:var(--accent-light);color:#0f766e;border:1px solid rgba(15,118,110,.18);border-radius:999px;padding:6px 10px;font-size:13px;font-weight:900}.arrow{color:var(--text-3);font-weight:900}.case-box{background:#0f172a;color:#e2e8f0;border-radius:16px;padding:16px 18px;margin:12px 0;font-size:14px;line-height:1.8}.case-box strong{color:#99f6e4}.case-step{border-left:3px solid #14b8a6;padding-left:12px;margin:10px 0}.page-footer{margin:32px 0 0;color:var(--text-3);font-size:14px}.page-footer a{color:var(--accent);font-weight:800;text-decoration:none}.menu-btn{display:none;position:fixed;right:16px;bottom:16px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:11px 14px;font-weight:900;z-index:30;font-size:14px}@media(max-width:768px){.sidebar{display:none}.sidebar.open{display:flex}.main{margin-left:0;padding:0 18px 60px}h1{font-size:32px}.tl-item{grid-template-columns:1fr}.menu-btn{display:block}}
+</style>
+</head>
+<body>
+<div id="gate" style="position:fixed;inset:0;background:#0f172a;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-family:system-ui;">
+  <div style="color:#f1f5f9;font-size:18px;font-weight:800;letter-spacing:.3px;">信息源与价格传导</div>
+  <div style="color:#94a3b8;font-size:13px;">请输入访问密码</div>
+  <input id="gate-input" type="password" placeholder="密码" autofocus style="padding:10px 16px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#f1f5f9;font-size:15px;width:220px;text-align:center;outline:none;" onkeydown="if(event.key==='Enter')checkGate()">
+  <button onclick="checkGate()" style="padding:9px 28px;background:#0f766e;color:white;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;">进入</button>
+  <div id="gate-err" style="color:#f87171;font-size:12px;min-height:16px;"></div>
+</div>
+<script>
+(function(){
+  const HASH='f11a231e9cf870fb29f2145fee0e2374ff673f3d907bb06d253caff91b8d1623';
+  const KEY='stock_auth';
+  const TTL=86400000;
+  async function sha256(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');}
+  async function checkGate(){
+    const v=document.getElementById('gate-input').value;
+    if((await sha256(v))===HASH){localStorage.setItem(KEY,Date.now()+TTL);document.getElementById('gate').style.display='none';document.body.style.overflow='';}
+    else{document.getElementById('gate-err').textContent='密码错误，请重试';document.getElementById('gate-input').value='';document.getElementById('gate-input').focus();}
+  }
+  window.checkGate=checkGate;
+  const exp=parseInt(localStorage.getItem(KEY)||'0');
+  if(Date.now()<exp){document.getElementById('gate').style.display='none';}
+  else{document.getElementById('gate').style.display='flex';document.body.style.overflow='hidden';}
+})();
+</script>
+<div class="progress" id="prog"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="brand">信息源与价格传导<small>涨价 · 外部信号 · 复盘体系</small></div>
+  <nav class="nav-items">
+    <div class="nav-section">信息源</div>
+    <a href="#s01">01 信息源地图</a>
+    <a href="#s02">02 涨价数据哪里看</a>
+    <a href="#s03">03 海外信号跟踪</a>
+    <div class="nav-section">传导逻辑</div>
+    <a href="#s04">04 价格如何传导</a>
+    <a href="#s05">05 DRAM案例</a>
+    <a href="#s06">06 碳酸锂案例</a>
+    <div class="nav-section">日常系统</div>
+    <a href="#s07">07 每日/每周工作流</a>
+    <a href="#s08">08 复盘模板</a>
+  </nav>
+  <div class="sidebar-foot">
+    <a href="stock.html">← 入门基础</a>
+    <a href="stock-method.html">策略与软件实操</a>
+    <a href="stock-advanced.html">财报与产业链</a>
+  </div>
+</aside>
+<button class="menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">菜单</button>
+<main class="main"><div class="content-wrap">
+<header class="hero">
+  <div class="hero-eyebrow">A股交易 · 信息源与传导 · 2026</div>
+  <h1>从外部信号出发，<em>追踪价格如何传到A股</em></h1>
+  <p class="hero-sub">涨价、海外龙头业绩、产业政策、库存周期，这些信息会先改变产业链利润，再反映到股价。关键不是知道新闻，而是知道新闻会影响哪个环节、谁受益、谁受损、多久传导。</p>
+  <div class="chip-row"><span class="chip">SMM</span><span class="chip">Mysteel</span><span class="chip">TrendForce</span><span class="chip">DRAM涨价</span><span class="chip">碳酸锂传导</span><span class="chip">复盘系统</span></div>
+  <div class="notice"><strong>使用方式：</strong>先用信息源发现价格变化，再用产业链判断受益环节，最后回到策略页用量价形态确认资金是否真的进场。</div>
+</header>
+
+<section class="section" id="s01">
+  <div class="sec-head"><span class="sec-num">01</span><div class="sec-title"><h2>信息源地图：不同信息解决不同问题</h2><p>不要每天刷无效新闻。把信息分成价格、政策、财报、资金、海外五类。</p></div></div>
+  <table class="table">
+    <thead><tr><th>信息类型</th><th>看什么</th><th>常用渠道</th><th>实战用途</th></tr></thead>
+    <tbody>
+      <tr><td>价格数据</td><td>原材料、半导体、钢铁、化工品涨跌</td><td>SMM、Mysteel、百川盈孚、TrendForce</td><td>判断上游涨价、下游成本压力</td></tr>
+      <tr><td>政策信息</td><td>两会、发改委、工信部、财政补贴、产业规划</td><td>国务院官网、发改委、工信部、财联社</td><td>判断政策主题能否持续</td></tr>
+      <tr><td>财报信息</td><td>业绩预告、季报、毛利率、订单</td><td>巨潮资讯、同花顺F10、东方财富</td><td>验证公司是否真的受益</td></tr>
+      <tr><td>资金信息</td><td>北向、龙虎榜、融资余额、ETF流入</td><td>东方财富、同花顺、Wind/Choice</td><td>判断资金是否认可逻辑</td></tr>
+      <tr><td>海外信号</td><td>英伟达、台积电、海力士、ASML财报和指引</td><td>公司IR、财报电话会、TrendForce</td><td>映射A股相关供应链</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section" id="s02">
+  <div class="sec-head"><span class="sec-num">02</span><div class="sec-title"><h2>涨价数据哪里看</h2><p>涨价不是只看新闻标题，要看价格持续性、涨幅和是否能传导。</p></div></div>
+  <table class="table">
+    <thead><tr><th>品类</th><th>推荐渠道</th><th>关注指标</th><th>可能影响板块</th></tr></thead>
+    <tbody>
+      <tr><td>有色金属</td><td>SMM上海有色网</td><td>铜、铝、锂、钴、镍价格</td><td>资源股、电池材料、线缆、家电成本</td></tr>
+      <tr><td>钢铁/煤炭</td><td>Mysteel钢联</td><td>螺纹钢、热卷、铁矿石、焦煤</td><td>钢铁、煤炭、基建、工程机械</td></tr>
+      <tr><td>化工品</td><td>百川盈孚、卓创资讯</td><td>MDI、TDI、PVC、DMC、纯碱</td><td>化工龙头、建材、新能源材料</td></tr>
+      <tr><td>半导体</td><td>TrendForce、DRAMeXchange</td><td>DRAM、NAND、面板价格</td><td>存储、封测、设备、消费电子</td></tr>
+      <tr><td>农产品</td><td>中国粮油信息网、农业农村部</td><td>猪价、玉米、大豆、鸡苗</td><td>养殖、饲料、食品加工</td></tr>
+      <tr><td>免费替代</td><td>东方财富期货、同花顺大宗商品</td><td>主力合约涨跌幅</td><td>日常预警，深度研究再查专业站</td></tr>
+    </tbody>
+  </table>
+  <div class="callout tip"><strong>价格信号三问：</strong>涨价持续了吗？涨价能否传导给下游？公司有没有现货库存或长协优势？这三个问题决定股价弹性。</div>
+</section>
+
+<section class="section" id="s03">
+  <div class="sec-head"><span class="sec-num">03</span><div class="sec-title"><h2>海外信号如何映射A股</h2><p>A股很多科技行情不是自己先动，而是海外龙头先给方向。</p></div></div>
+  <div class="grid">
+    <div class="card"><span class="tag tag-blue">英伟达</span><h3>AI算力总龙头</h3><p>关注数据中心收入、资本开支、GPU供需、Blackwell/后续产品节奏。传导到A股光模块、服务器、散热、PCB。</p></div>
+    <div class="card"><span class="tag tag-green">台积电</span><h3>先进制程风向标</h3><p>关注先进制程产能、CapEx、客户需求。传导到半导体设备、材料、先进封装。</p></div>
+    <div class="card"><span class="tag tag-amber">SK海力士/三星</span><h3>存储价格风向标</h3><p>关注DRAM/NAND/HBM价格、库存、扩产。传导到A股存储、封测、设备材料。</p></div>
+    <div class="card"><span class="tag tag-red">ASML</span><h3>设备周期风向标</h3><p>关注订单、EUV/DUV交付、区域收入。传导到国产半导体设备替代预期。</p></div>
+  </div>
+  <div class="callout warn"><strong>注意：</strong>海外龙头上涨不等于A股对应公司一定涨。必须确认A股公司是否在供应链中、订单是否能兑现、估值是否已提前反映。</div>
+</section>
+
+<section class="section" id="s04">
+  <div class="sec-head"><span class="sec-num">04</span><div class="sec-title"><h2>价格如何传导到股票</h2><p>不是所有涨价都利好。上游涨价对上游是利润，对下游是成本。</p></div></div>
+  <div class="flow"><span class="pill">价格变化</span><span class="arrow">→</span><span class="pill">利润重新分配</span><span class="arrow">→</span><span class="pill">财报预期变化</span><span class="arrow">→</span><span class="pill">资金提前定价</span><span class="arrow">→</span><span class="pill">股价表现</span></div>
+  <table class="table">
+    <thead><tr><th>情况</th><th>上游</th><th>中游</th><th>下游</th></tr></thead>
+    <tbody>
+      <tr><td>原材料涨价</td><td>资源公司受益，库存重估</td><td>如果能转嫁则中性，否则毛利率下降</td><td>成本上升，利润承压</td></tr>
+      <tr><td>终端需求爆发</td><td>需求拉动涨价</td><td>订单增长，产能利用率提升</td><td>品牌方收入增长，若竞争不激烈则利润增长</td></tr>
+      <tr><td>供给受限</td><td>有产能者受益最大</td><td>抢货、备货，库存周期变化</td><td>供应不足影响交付</td></tr>
+      <tr><td>技术升级</td><td>高端材料/设备受益</td><td>旧产能被淘汰，新产线资本开支增加</td><td>产品ASP提升或体验改善</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section" id="s05">
+  <div class="sec-head"><span class="sec-num">05</span><div class="sec-title"><h2>案例：DRAM涨价如何传到A股</h2><p>存储价格是最典型的全球→A股传导案例。</p></div></div>
+  <div class="case-box">
+    <div class="case-step"><strong>Step 1 海外价格信号（0天）</strong><br>TrendForce发布DRAM/NAND合约价上涨，或SK海力士/三星财报指引显示存储价格回升。海外存储股通常先反应。</div>
+    <div class="case-step"><strong>Step 2 A股存储链预期变化（1~5个交易日）</strong><br>市场开始寻找A股存储设计、模组、封测、设备材料公司。逻辑是：存储价格上涨→库存价值提升→毛利率改善→扩产预期提升。</div>
+    <div class="case-step"><strong>Step 3 设备/材料链受益（3~10个交易日）</strong><br>如果涨价持续，存储厂资本开支预期提升，带动半导体设备和材料公司估值修复，如北方华创、中微公司、沪硅产业、雅克科技等。</div>
+    <div class="case-step"><strong>Step 4 下游成本压力（5~15个交易日）</strong><br>服务器、PC、手机厂商的内存成本上升。如果下游无法涨价转嫁，毛利率可能承压。</div>
+  </div>
+  <table class="table">
+    <thead><tr><th>受益方向</th><th>逻辑</th><th>需验证</th></tr></thead>
+    <tbody>
+      <tr><td>存储芯片/模组</td><td>价格上涨改善收入和库存价值</td><td>公司库存、产品价格、客户结构</td></tr>
+      <tr><td>封测</td><td>出货量上升带动封测订单</td><td>订单量、产能利用率</td></tr>
+      <tr><td>设备材料</td><td>扩产预期提升</td><td>资本开支是否真的落地</td></tr>
+      <tr><td>服务器/消费电子</td><td>成本上升，短期可能承压</td><td>是否具备涨价转嫁能力</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section" id="s06">
+  <div class="sec-head"><span class="sec-num">06</span><div class="sec-title"><h2>案例：碳酸锂价格变化如何影响新能源</h2><p>同一个价格变化，对产业链不同环节方向相反。</p></div></div>
+  <table class="table">
+    <thead><tr><th>价格变化</th><th>资源端</th><th>材料/电池端</th><th>整车端</th></tr></thead>
+    <tbody>
+      <tr><td>碳酸锂上涨</td><td>锂矿利润弹性最大，资源股受益</td><td>成本压力上升，若无法转嫁则毛利率下降</td><td>电池成本上升，整车利润承压</td></tr>
+      <tr><td>碳酸锂下跌</td><td>资源股利润下滑，库存减值风险</td><td>材料成本改善，但库存高的公司先承压</td><td>整车成本下降，若价格战不激烈则利润改善</td></tr>
+      <tr><td>价格企稳</td><td>资源股估值修复看供需预期</td><td>库存风险下降，毛利率更稳定</td><td>盈利模型更容易预测</td></tr>
+    </tbody>
+  </table>
+  <div class="callout info"><strong>新能源链判断重点：</strong>不要只问“锂涨了吗”，要问“谁有矿、谁有库存、谁能转嫁、谁会被挤压”。价格变化本身不是答案，利润分配才是答案。</div>
+</section>
+
+<section class="section" id="s07">
+  <div class="sec-head"><span class="sec-num">07</span><div class="sec-title"><h2>每日/每周信息工作流</h2><p>建立固定动作，避免被新闻流牵着走。</p></div></div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-time">每日 5分钟</div><div class="tl-body">看大盘成交额、涨停家数、炸板率、北向资金、最强板块。只记录，不立刻交易。</div></div>
+    <div class="tl-item"><div class="tl-time">每日 10分钟</div><div class="tl-body">看同花顺/东方财富大宗商品异动：单日涨跌&gt;3%的品种加入观察，追踪对应产业链。</div></div>
+    <div class="tl-item"><div class="tl-time">每周 30分钟</div><div class="tl-body">看SMM/Mysteel/TrendForce周度变化：价格是否连续上涨、库存是否下降、下游需求是否改善。</div></div>
+    <div class="tl-item"><div class="tl-time">每月 1次</div><div class="tl-body">复盘本月最强板块和最弱板块，更新年度节点时间线里的下月观察方向。</div></div>
+    <div class="tl-item"><div class="tl-time">财报季</div><div class="tl-body">重点看毛利率、经营现金流、订单/在手合同、管理层指引，验证价格变化是否已经体现在业绩里。</div></div>
+  </div>
+  <div class="callout tip"><strong>效率原则：</strong>每天不要刷2小时新闻。固定检查清单更重要：价格、资金、板块、财报、海外龙头，一项一项看。</div>
+</section>
+
+<section class="section" id="s08">
+  <div class="sec-head"><span class="sec-num">08</span><div class="sec-title"><h2>复盘模板：把经验变成系统</h2><p>没有复盘，交易就只是情绪记忆；有复盘，才能知道什么策略适合你。</p></div></div>
+  <table class="table">
+    <thead><tr><th>记录项</th><th>写什么</th><th>例子</th></tr></thead>
+    <tbody>
+      <tr><td>入场理由</td><td>哪个策略，哪些条件满足</td><td>N字形：首板后缩量回调到MA10，第二板确认</td></tr>
+      <tr><td>市场环境</td><td>当日涨停数、炸板率、大盘位置</td><td>涨停120家，炸板率18%，指数站上MA60</td></tr>
+      <tr><td>仓位与止损</td><td>买入金额、计划止损价、最大亏损</td><td>仓位2万，止损-7%，最大亏损1400元</td></tr>
+      <tr><td>实际执行</td><td>是否按计划买卖，有无临时改规则</td><td>盘中看到回落，提前卖出，违反原计划</td></tr>
+      <tr><td>结果</td><td>盈亏金额、持仓天数、是否符合预期</td><td>盈利8%，持仓4天，未到目标但出现放量长上影</td></tr>
+      <tr><td>改进</td><td>下次同类情况怎么做</td><td>高位放量长上影必须至少减半仓</td></tr>
+    </tbody>
+  </table>
+  <div class="case-box">
+    <strong>20笔交易后做统计：</strong><br>
+    ① 哪个策略胜率最高？<br>
+    ② 哪个策略平均盈亏比最好？<br>
+    ③ 亏损最多的是因为市场环境差，还是自己违反规则？<br>
+    ④ 哪类股票最适合你（短线涨停/中线趋势/基本面持有）？<br><br>
+    只有统计过20笔以上，才有资格说“这个策略适不适合我”。
+  </div>
+</section>
+
+<footer class="page-footer"><a href="stock-advanced.html">← 财报与产业链</a> | <a href="stock-method.html">策略与软件实操</a> | <a href="stock.html">入门基础</a></footer>
+</div></main>
+<script>
+const navLinks=document.querySelectorAll('.nav-items a[href^="#"]');
+const sections=document.querySelectorAll('.section');
+sections.forEach(s=>new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.remove('active'));const a=document.querySelector(`.nav-items a[href="#${e.target.id}"]`);if(a)a.classList.add('active')}})},{rootMargin:'-20% 0px -70% 0px'}).observe(s));
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=`${Math.min(1,h.scrollTop/(h.scrollHeight-h.clientHeight))*100}%`});
+</script>
+</body>
+</html>

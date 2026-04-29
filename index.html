@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A股交易入门地图 · 规则 K线 量价 节点</title>
+<style>
+:root{--bg:#f8fafc;--surface:#fff;--surface2:#f1f5f9;--border:#e2e8f0;--accent:#dc2626;--accent-light:rgba(220,38,38,.08);--green:#16a34a;--green-light:rgba(22,163,74,.08);--amber:#d97706;--amber-light:rgba(217,119,6,.08);--blue:#2563eb;--blue-light:rgba(37,99,235,.08);--purple:#7c3aed;--purple-light:rgba(124,58,237,.08);--text:#0f172a;--text-2:#334155;--text-3:#64748b;--nav-w:270px;--nav-bg:#111827;--nav-border:#374151;--nav-text:#e5e7eb;--nav-text3:#9ca3af}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),#f59e0b);z-index:20;width:0}.sidebar{position:fixed;inset:0 auto 0 0;width:var(--nav-w);background:var(--nav-bg);border-right:1px solid var(--nav-border);padding:24px 18px;display:flex;flex-direction:column;z-index:10;overflow-y:auto}.brand{color:#fff;font-weight:900;font-size:18px;line-height:1.3}.brand small{display:block;color:var(--nav-text3);font-size:11px;margin-top:6px}.nav-items{margin:20px 0;display:grid;gap:2px}.nav-items a{color:var(--nav-text);text-decoration:none;padding:7px 10px;border-radius:7px;font-size:13px;display:block}.nav-items a.active,.nav-items a:hover{background:#374151;color:#fff}.nav-section{color:var(--nav-text3);font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;padding:10px 10px 4px}.sidebar-foot{margin-top:auto;border-top:1px solid var(--nav-border);padding-top:14px;display:grid;gap:6px}.sidebar-foot a{color:#fecaca;text-decoration:none;font-size:13px}.main{margin-left:var(--nav-w);padding:0 44px 80px}.content-wrap{max-width:980px;margin:0 auto}.hero{padding:60px 0 30px}.hero-eyebrow{color:var(--accent);font-weight:900;letter-spacing:.06em;font-size:12px;text-transform:uppercase}h1{font-size:44px;line-height:1.08;margin:14px 0 16px;letter-spacing:-.04em}h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.hero-sub{font-size:17px;color:var(--text-2);max-width:760px;margin:0 0 16px}.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.chip{background:var(--accent-light);color:#b91c1c;border:1px solid rgba(220,38,38,.18);padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800}.notice{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;color:var(--text-2);font-size:14px}.section{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:26px;margin:18px 0;box-shadow:0 8px 24px rgba(15,23,42,.04)}.sec-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}.sec-num{background:var(--accent);color:#fff;border-radius:10px;padding:5px 9px;font-weight:900;font-size:14px;flex-shrink:0}.sec-title h2{margin:0;font-size:25px;letter-spacing:-.02em}.sec-title p{margin:3px 0 0;color:var(--text-3);font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:10px;margin:12px 0}.card{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:14px}.card h3{margin:0 0 7px;font-size:15px}.card p{margin:5px 0;color:var(--text-2);font-size:13px}.tag{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:900;margin:0 4px 6px 0}.tag-red{background:var(--accent-light);color:#b91c1c}.tag-green{background:var(--green-light);color:#15803d}.tag-blue{background:var(--blue-light);color:#1d4ed8}.tag-amber{background:var(--amber-light);color:#b45309}.tag-purple{background:var(--purple-light);color:#6d28d9}.table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}.table th{background:var(--surface2);padding:8px 10px;text-align:left;border:1px solid var(--border);font-weight:900}.table td{padding:8px 10px;border:1px solid var(--border);vertical-align:top}.table tr:nth-child(even){background:#fafafa}.callout{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14px}.callout.info{background:var(--blue-light);border:1px solid rgba(37,99,235,.18)}.callout.warn{background:var(--amber-light);border:1px solid rgba(217,119,6,.22)}.callout.tip{background:var(--green-light);border:1px solid rgba(22,163,74,.2)}.flow{display:grid;gap:8px;margin:12px 0}.flow-step{display:grid;grid-template-columns:120px 1fr;gap:10px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px}.flow-step strong{color:var(--accent)}.month-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:12px 0}.month-card{border:1px solid var(--border);background:var(--surface2);border-radius:14px;padding:13px}.month-card h3{margin:0 0 8px;font-size:16px}.month-card ul{margin:0;padding-left:18px;color:var(--text-2);font-size:13px}.month-card li{margin:4px 0}.page-footer{margin:32px 0 0;color:var(--text-3);font-size:14px}.page-footer a{color:var(--accent);font-weight:800;text-decoration:none}.menu-btn{display:none;position:fixed;right:16px;bottom:16px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:11px 14px;font-weight:900;z-index:30;font-size:14px}@media(max-width:768px){.sidebar{display:none}.sidebar.open{display:flex}.main{margin-left:0;padding:0 18px 60px}h1{font-size:32px}.flow-step{grid-template-columns:1fr}.menu-btn{display:block}}
+</style>
+</head>
+<body>
+<div id="gate" style="position:fixed;inset:0;background:#0f172a;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-family:system-ui;">
+  <div style="color:#f1f5f9;font-size:18px;font-weight:800;letter-spacing:.3px;">A股交易学习地图</div>
+  <div style="color:#94a3b8;font-size:13px;">请输入访问密码</div>
+  <input id="gate-input" type="password" placeholder="密码" autofocus style="padding:10px 16px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#f1f5f9;font-size:15px;width:220px;text-align:center;outline:none;" onkeydown="if(event.key==='Enter')checkGate()">
+  <button onclick="checkGate()" style="padding:9px 28px;background:#dc2626;color:white;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;">进入</button>
+  <div id="gate-err" style="color:#f87171;font-size:12px;min-height:16px;"></div>
+</div>
+<script>
+(function(){
+  const HASH='f11a231e9cf870fb29f2145fee0e2374ff673f3d907bb06d253caff91b8d1623';
+  const KEY='stock_auth';
+  const TTL=86400000;
+  async function sha256(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');}
+  async function checkGate(){
+    const v=document.getElementById('gate-input').value;
+    if((await sha256(v))===HASH){localStorage.setItem(KEY,Date.now()+TTL);document.getElementById('gate').style.display='none';document.body.style.overflow='';}
+    else{document.getElementById('gate-err').textContent='密码错误，请重试';document.getElementById('gate-input').value='';document.getElementById('gate-input').focus();}
+  }
+  window.checkGate=checkGate;
+  const exp=parseInt(localStorage.getItem(KEY)||'0');
+  if(Date.now()<exp){document.getElementById('gate').style.display='none';}
+  else{document.getElementById('gate').style.display='flex';document.body.style.overflow='hidden';}
+})();
+</script>
+<div class="progress" id="prog"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="brand">A股交易学习地图<small>入门 · 量价 · 主力 · 时间线</small></div>
+  <nav class="nav-items">
+    <div class="nav-section">基础框架</div>
+    <a href="#s01">01 A股规则</a>
+    <a href="#s02">02 K线逻辑</a>
+    <a href="#s03">03 量价关系</a>
+    <a href="#s04">04 主力行为</a>
+    <div class="nav-section">判断系统</div>
+    <a href="#s05">05 均线与指标</a>
+    <a href="#s06">06 大盘环境</a>
+    <a href="#s07">07 年度节点时间线</a>
+  </nav>
+  <div class="sidebar-foot">
+    <a href="stock-method.html">策略与软件实操</a>
+    <a href="stock-advanced.html">财报与产业链</a>
+    <a href="stock-global.html">信息源与传导</a>
+  </div>
+</aside>
+<button class="menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">菜单</button>
+<main class="main"><div class="content-wrap">
+<header class="hero">
+  <div class="hero-eyebrow">A股交易 · 入门地图 · 2026</div>
+  <h1>先看懂市场语言，<em>再谈策略和收益</em></h1>
+  <p class="hero-sub">这页解决新手最容易漏掉的底层问题：A股规则、K线、成交量、主力行为、大盘环境和每个月需要关注的事件。策略页会告诉你怎么筛股，这页先告诉你每个信号到底在说什么。</p>
+  <div class="chip-row"><span class="chip">T+1与涨跌停</span><span class="chip">K线形态</span><span class="chip">量价关系</span><span class="chip">主力试盘</span><span class="chip">年度节点</span></div>
+  <div class="notice"><strong>风险提示：</strong>本网站是学习材料，不构成投资建议。所有策略都必须配合止损、仓位管理和复盘，不能把任何形态当成必中信号。</div>
+</header>
+<section class="section" id="s01">
+  <div class="sec-head"><span class="sec-num">01</span><div class="sec-title"><h2>A股基础规则</h2><p>很多交易策略在A股有效，是因为A股有独特交易制度。</p></div></div>
+  <div class="grid">
+    <div class="card"><span class="tag tag-red">T+1</span><h3>今天买，明天才能卖</h3><p>这意味着追涨停不是日内交易，而是押第二天情绪延续。买入前必须先想好次日低开怎么办。</p></div>
+    <div class="card"><span class="tag tag-red">涨跌停</span><h3>普通10%，ST 5%，科创/创业20%</h3><p>涨跌停让资金集中在封板、炸板、连板上博弈，也让情绪周期比美股更明显。</p></div>
+    <div class="card"><span class="tag tag-amber">交易成本</span><h3>印花税卖出收，佣金双向</h3><p>频繁交易会被成本持续侵蚀，短线策略必须有足够胜率和盈亏比。</p></div>
+    <div class="card"><span class="tag tag-blue">交易时段</span><h3>竞价、早盘、午后、尾盘</h3><p>早盘决定强弱，午后看承接，尾盘常见资金抢筹或撤退；不同时间的涨停含义不同。</p></div>
+  </div>
+  <div class="callout info"><strong>新手第一条规则：</strong>不要因为涨停板限制而觉得亏损也有限。A股连续跌停会让你卖不出去，真正的风险是流动性消失。</div>
+</section>
+<section class="section" id="s02">
+  <div class="sec-head"><span class="sec-num">02</span><div class="sec-title"><h2>K线逻辑：不是看形状，是看多空力量</h2><p>K线的本质是价格在一天内的攻防记录。</p></div></div>
+  <table class="table">
+    <thead><tr><th>形态</th><th>怎么看</th><th>实战含义</th></tr></thead>
+    <tbody>
+      <tr><td>长阳线</td><td>实体大，收盘接近最高价</td><td>买方占优；如果放量突破平台，可能是启动信号</td></tr>
+      <tr><td>长阴线</td><td>实体大，收盘接近最低价</td><td>卖方占优；如果高位放量长阴，优先按出货看</td></tr>
+      <tr><td>上影线</td><td>盘中冲高回落</td><td>上方抛压大；低位小上影可能是试盘，高位长上影要警惕</td></tr>
+      <tr><td>下影线</td><td>盘中下探回升</td><td>下方有承接；缩量下影更像洗盘，放量下影要看后续确认</td></tr>
+      <tr><td>十字星</td><td>开收接近，多空犹豫</td><td>低位可能止跌，高位可能变盘，必须结合量能和位置</td></tr>
+      <tr><td>锤子线</td><td>低位长下影，小实体</td><td>潜在反转，但次日阳线确认前不要重仓</td></tr>
+      <tr><td>阴包阳/阳包阴</td><td>后一根K线吞没前一根</td><td>高位阴包阳常见转弱；低位阳包阴是强反击信号</td></tr>
+    </tbody>
+  </table>
+  <div class="callout warn"><strong>单根K线不交易：</strong>同样的锤子线，出现在下跌末端和出现在高位震荡里，意义完全不同。先看位置，再看量，再看形态。</div>
+</section>
+<section class="section" id="s03">
+  <div class="sec-head"><span class="sec-num">03</span><div class="sec-title"><h2>量价关系：成交量是市场投票强度</h2><p>价格告诉你结果，成交量告诉你有多少资金认同这个结果。</p></div></div>
+  <table class="table">
+    <thead><tr><th>组合</th><th>常见含义</th><th>操作判断</th></tr></thead>
+    <tbody>
+      <tr><td>放量上涨</td><td>资金主动进攻</td><td>低位突破更可信；高位连续放量要警惕加速赶顶</td></tr>
+      <tr><td>缩量上涨</td><td>抛压小，筹码稳定</td><td>趋势中是健康；底部初期缩量涨说明资金还不够强</td></tr>
+      <tr><td>放量下跌</td><td>资金出逃或恐慌抛售</td><td>高位放量跌优先离场；低位放量跌需等止跌确认</td></tr>
+      <tr><td>缩量下跌</td><td>主动卖盘减少</td><td>上涨趋势中的缩量回调，是均线回踩策略的核心买点</td></tr>
+      <tr><td>天量天价</td><td>高位分歧极大</td><td>若次日不能继续放量创新高，通常是减仓信号</td></tr>
+      <tr><td>地量地价</td><td>无人交易，情绪冷淡</td><td>只能说明接近冷却，不等于马上反弹</td></tr>
+    </tbody>
+  </table>
+  <div class="flow">
+    <div class="flow-step"><strong>先看位置</strong><span>低位放量和高位放量完全不同。低位放量可能是启动，高位放量可能是派发。</span></div>
+    <div class="flow-step"><strong>再看连续性</strong><span>单日放量可能是消息刺激，连续3~5日温和放量才更像趋势资金进入。</span></div>
+    <div class="flow-step"><strong>最后看承接</strong><span>放量后次日缩量不跌，是承接好；放量后次日直接低开低走，是资金接力失败。</span></div>
+  </div>
+</section>
+<section class="section" id="s04">
+  <div class="sec-head"><span class="sec-num">04</span><div class="sec-title"><h2>主力行为：试盘、洗盘、拉升、出货</h2><p>不要神化主力，但要理解资金行为会在量价上留下痕迹。</p></div></div>
+  <table class="table">
+    <thead><tr><th>阶段</th><th>K线与量能</th><th>识别重点</th><th>常见误判</th></tr></thead>
+    <tbody>
+      <tr><td>建仓</td><td>低位横盘，成交量温和，偶尔放量不涨</td><td>股价跌不动，均线逐渐走平</td><td>以为长期不涨就是垃圾股，忽略低位吸筹</td></tr>
+      <tr><td>试盘</td><td>突然拉升或砸盘，幅度快，持续短</td><td>快急短小，量不一定大，随后快速回到原区间</td><td>把试盘当启动，过早追入</td></tr>
+      <tr><td>洗盘</td><td>缩量下跌，回踩均线，跌幅通常可控</td><td>量能递减、关键支撑不破、板块未明显转弱</td><td>把健康回调当破位卖飞</td></tr>
+      <tr><td>拉升</td><td>放量突破、均线多头、涨停或大阳线</td><td>突破平台后回踩不破，量价配合</td><td>看到第一根阳线就满仓，忽略回踩确认</td></tr>
+      <tr><td>出货</td><td>高位放量震荡，长上影，高开低走</td><td>量不减但价格不上，利好频出反而不涨</td><td>把出货震荡当洗盘，越跌越补</td></tr>
+    </tbody>
+  </table>
+  <div class="callout tip"><strong>判断洗盘还是出货：</strong>洗盘通常缩量、跌不破关键均线、回调后能快速收回；出货通常放量、高位宽幅震荡、反弹越来越弱。</div>
+</section>
+<section class="section" id="s05">
+  <div class="sec-head"><span class="sec-num">05</span><div class="sec-title"><h2>均线与技术指标：只用来确认，不用来预测</h2><p>技术指标最大的作用是把主观感觉变成可观察条件。</p></div></div>
+  <div class="grid">
+    <div class="card"><span class="tag tag-blue">均线</span><h3>MA5/10/20/60/250</h3><p>短线看MA5/10，中线看MA20/60，牛熊分界看年线MA250。多头排列说明趋势顺，空头排列说明先观望。</p></div>
+    <div class="card"><span class="tag tag-purple">MACD</span><h3>趋势动能</h3><p>零轴上方金叉更强，零轴下方金叉只是反弹。顶背离用于止盈，底背离要等阳线确认。</p></div>
+    <div class="card"><span class="tag tag-amber">KDJ</span><h3>短线敏感</h3><p>KDJ适合看短线超买超卖，但容易钝化。高位连续钝化不是立刻卖，跌破5日线才确认转弱。</p></div>
+    <div class="card"><span class="tag tag-green">布林带</span><h3>波动边界</h3><p>布林带收窄代表变盘临近，放量突破上轨是强势，缩量冲上轨容易回落。</p></div>
+  </div>
+  <div class="callout warn"><strong>不要指标堆砌：</strong>如果MACD、KDJ、RSI都来自同一套价格数据，三个指标同时发信号不等于三倍确定性。优先用价格位置+成交量，再用指标确认。</div>
+</section>
+<section class="section" id="s06">
+  <div class="sec-head"><span class="sec-num">06</span><div class="sec-title"><h2>大盘环境：先判断能不能做，再判断做什么</h2><p>很多策略失效不是策略错，而是市场环境不适合。</p></div></div>
+  <table class="table">
+    <thead><tr><th>市场状态</th><th>识别信号</th><th>适合策略</th><th>仓位建议</th></tr></thead>
+    <tbody>
+      <tr><td>进攻市</td><td>指数站上MA60且MA60向上；涨停家数>100；炸板率<25%；主线板块持续3天以上</td><td>龙头跟踪、N字、突破、均线回踩</td><td>5~8成，分批</td></tr>
+      <tr><td>震荡市</td><td>指数围绕MA60反复；板块轮动快；涨停60~100家；北向忽进忽出</td><td>均线回踩、低吸，不追高</td><td>3~5成，快进快出</td></tr>
+      <tr><td>防守市</td><td>指数跌破MA250；涨停<50；跌停增加；主线持续性差</td><td>空仓学习，或只做防御板块观察</td><td>0~3成</td></tr>
+      <tr><td>极端情绪期</td><td>连续百股跌停/涨停，消息冲击强</td><td>等待情绪落地，不做主观抄底</td><td>优先保护本金</td></tr>
+    </tbody>
+  </table>
+  <div class="callout info"><strong>每天收盘后30秒检查：</strong>上证/创业板是否在MA60上方、涨停家数、炸板率、成交额是否破万亿、今天最强板块是否连续强于大盘。</div>
+</section>
+<section class="section" id="s07">
+  <div class="sec-head"><span class="sec-num">07</span><div class="sec-title"><h2>年度重要节点时间线：每个月看什么</h2><p>A股有明显的日历效应。节点不是买入理由，但能告诉你资金可能提前埋伏哪些方向。</p></div></div>
+  <div class="month-grid">
+    <div class="month-card"><h3>1月</h3><ul><li>年报预告密集期，关注业绩预增、高送转预期。</li><li>春节消费预热：白酒、食品饮料、旅游、零售。</li><li>机构年度配置启动，核心资产容易获得资金回流。</li></ul></div>
+    <div class="month-card"><h3>2月</h3><ul><li>春节档电影票房，关注影视院线、传媒、游戏。</li><li>返工复产，关注基建链、工程机械、建材。</li><li>两会预期开始发酵，政策主题提前轮动。</li></ul></div>
+    <div class="month-card"><h3>3月</h3><ul><li>两会政策窗口，关注新质生产力、科技自主、军工、低空经济。</li><li>年报逐步披露，绩优股和高分红方向受关注。</li><li>春季行情后段，警惕题材炒作过热。</li></ul></div>
+    <div class="month-card"><h3>4月</h3><ul><li>一季报和年报集中披露，业绩验证最关键。</li><li>关注一季报超预期：半导体设备、AI算力、出口链、消费复苏。</li><li>绩差股、商誉减值、高应收公司风险上升。</li></ul></div>
+    <div class="month-card"><h3>5月</h3><ul><li>财报窗口结束，市场进入业绩真空期。</li><li>关注旅游、酒店、航空的五一数据验证。</li><li>防御板块和高股息常在弱行情中表现更稳。</li></ul></div>
+    <div class="month-card"><h3>6月</h3><ul><li>中报预告前置观察，关注订单和价格变化。</li><li>618电商数据影响消费电子、家电、平台经济。</li><li>资金面可能受季末考核影响，短线波动加大。</li></ul></div>
+    <div class="month-card"><h3>7月</h3><ul><li>中报预告密集，重点看净利润增速和毛利率变化。</li><li>暑期档：影视、游戏、旅游、航空、酒店。</li><li>高温用电：电力、煤炭、储能、虚拟电厂。</li></ul></div>
+    <div class="month-card"><h3>8月</h3><ul><li>中报披露高峰，机构根据业绩调仓。</li><li>开学季：教育信息化、文具、消费电子。</li><li>暑期消费尾声，兑现压力上升。</li></ul></div>
+    <div class="month-card"><h3>9月</h3><ul><li>金九银十预期：地产链、建材、家居、汽车。</li><li>苹果/消费电子新品季，关注果链、光学、结构件。</li><li>国庆出行预期提前交易。</li></ul></div>
+    <div class="month-card"><h3>10月</h3><ul><li>三季报披露，全年业绩预期重新定价。</li><li>国庆消费数据验证：旅游、免税、餐饮、影视。</li><li>四季度政策窗口开启，关注稳增长和科技方向。</li></ul></div>
+    <div class="month-card"><h3>11月</h3><ul><li>双11数据：电商、快递、家电、美妆、消费电子。</li><li>跨年行情预期启动，机构提前布局来年主线。</li><li>冬季供暖：煤炭、天然气、电力。</li></ul></div>
+    <div class="month-card"><h3>12月</h3><ul><li>中央经济工作会议定调来年政策方向。</li><li>基金排名战，强势股可能被抱团或兑现。</li><li>年报预告前瞻，关注业绩确定性和高分红。</li></ul></div>
+  </div>
+  <div class="callout tip"><strong>时间线怎么用：</strong>提前2~4周把可能受益板块加入观察池，再用量价确认是否有资金进入。不要等新闻上热搜后才追。</div>
+</section>
+<footer class="page-footer"><a href="stock-method.html">策略与软件实操 →</a> | <a href="stock-advanced.html">财报与产业链</a> | <a href="stock-global.html">信息源与传导</a></footer>
+</div></main>
+<script>
+const navLinks=document.querySelectorAll('.nav-items a[href^="#"]');
+const sections=document.querySelectorAll('.section');
+sections.forEach(s=>new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.remove('active'));const a=document.querySelector(`.nav-items a[href="#${e.target.id}"]`);if(a)a.classList.add('active')}})},{rootMargin:'-20% 0px -70% 0px'}).observe(s));
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=`${Math.min(1,h.scrollTop/(h.scrollHeight-h.clientHeight))*100}%`});
+</script>
+</body>
+</html>
